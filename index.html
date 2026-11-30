@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CUSTOM ALERT / TOAST -->
+    <div id="custom-alert" class="alert-box">
+        <span id="alert-message">Alert text</span>
+    </div>
+
+    <!-- Navbar : Logo + Keterangan -->
+    <header class="navbar">
+        <div class="logo">logo</div>
+        <div class="nav-desc">nama web + keterangan fungsi web</div>
+    </header>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Kiri : Info Lain -->
+         <!-- Harus ditambahkan nanti-->
+        <aside class="sidebar">
+            <div class="sidebar-btn">info lain1</div>
+            <div class="sidebar-btn">info lain2</div>
+            <div class="sidebar-btn">info lain3</div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-workspace">
+            
+            <!-- Baris atas: Upload, Dropdown, Download -->
+            <div class="top-bar">
+                <div class="left-controls">
+                    <input type="file" id="png-upload" accept="image/png" style="display: none;">
+                    <button class="btn-purple" onclick="document.getElementById('png-upload').click()">upload</button>
+                    
+                    <select id="huruf-select" class="dropdown-purple">
+                        <option value="" disabled selected>drop down pilihan alfabet</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <!-- Untuk sementara ini dulu alfabetnya -->
+                    </select>
+                </div>
+                
+                <!-- Bagian Download -->
+                <div class="download-group">
+                    <span id="warning-text" class="blink-text">File belum didownload !</span>
+                    <button class="btn-purple" id="btn-download" disabled>download .otf </button>
+                </div>
+            </div>
+
+            <!-- Baris bawah: Panel Keterangan + Panel Preview -->
+            <div class="bottom-bar">
+                <!-- Panel Kiri : Keterangan File -->
+                <div class="panel-keterangan">
+                    <h4>keterangan file yang sudah diupload :</h4>
+                    <ul id="file-list">
+                        <!-- Output List File yang terupload -->
+                    </ul>
+                </div>
+
+                <!-- Panel Kanan : Preview -->
+                <div class="panel-preview-group">
+                    <div class="preview-controls">
+                        <select id="preview-select" class="dropdown-purple">
+                            <option value="" disabled selected>opsi preview (select)</option>
+                            <option value="1">Tampilan semua huruf</option>
+                            <!-- Mungkin nanti akan ditambahkan input user berserta outputnya dengan font yang dibuat -->
+                        </select>
+                        <!-- Tombol Generate buat proses file yang diupload -->
+                        <button class="btn-purple" id="btn-generate">Generate Font</button>
+                    </div>
+                    
+                    <div class="panel-preview">
+                        <h4>tampilan preview</h4>
+                        <div id="font-render-area">SelFont</div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
