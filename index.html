@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SelFont</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- library pembuat font .otf dan pengubah .png ke vektor .svg -->
+  <script src="https://cdn.jsdelivr.net/npm/opentype.js@latest/dist/opentype.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.js"></script>
+</head>
+<body>
+
+  <!-- Toast notification custom -->
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+  <div class="app">
+
+    <!-- header logo + desc -->
+    <header class="header">
+  <div class="logo">
+    <img src="SelFontLogo.png" alt="Logo SelFont" class="logo-img">
+  </div>
+  <p class="header-label">Ubah gambar PNG transparan menjadi file font OTF, tanpa login.</p>
+    </header>
+
+    <div class="body">
+
+      <!-- 3 button kiri -->
+      <nav class="sidebar" aria-label="Menu utama">
+        <a href="index.html" class="side-btn active" style="text-decoration: none; color: inherit; display: block;">Beranda</a>
+        <a href="panduan.html" class="side-btn" style="text-decoration: none; color: inherit; display: block;">Panduan</a>
+        <a href="tentang.html" class="side-btn" style="text-decoration: none; color: inherit; display: block;">Tentang</a>
+      </nav>
+
+      <!-- main -->
+      <main class="main">
+
+        <!-- baris atas -->
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <button id="btnUpload" class="btn" type="button">Upload PNG</button>
+            <select id="letterSelect" class="select" aria-label="Pilihan alfabet"></select>
+            <input id="fileInput" type="file" accept=".png,image/png" hidden>
+          </div>
+
+          <div class="toolbar-right">
+            <!-- flash alert -->
+            <span id="warning" class="blink-warning" data-text="File belum didownload !" hidden>File belum didownload !</span>
+            
+            <button id="btnDownload" class="btn" type="button" disabled>Download OTF</button>
+            
+            <!-- font name input -->
+            <div class="font-name-group">
+              <input type="text" id="fontNameInput" class="input-text" placeholder="nama font" maxlength="30" value="SelFont">
+            </div>
+
+            <button id="btnGenerate" class="btn" type="button">Generate Font</button>
+          </div>
+        </div>
+
+        <div class="panels">
+
+          <!-- panel kiri -->
+          <section class="panel panel-left">
+            <h2 class="panel-title">Keterangan File</h2>
+            <ul id="listBox" class="list-box" aria-label="Daftar file yang diupload">
+              <li class="list-empty">Belum ada file.</li>
+            </ul>
+          </section>
+
+          <!-- panel kanan -->
+          <section class="panel panel-right">
+            <select id="previewSelect" class="select select-full" aria-label="Opsi preview">
+              <option value="grid">Preview: semua huruf</option>
+              <option value="sample">Preview: contoh teks</option>
+              <option value="input">Preview: input based</option>
+            </select>
+            
+            <!-- preview input based -->
+            <div id="inputArea" class="input-area" style="display: none;">
+              <label class="input-label">Ketik di sini untuk mencoba font:</label>
+              <input type="text" id="customTextInput" class="input-text" placeholder="(max 200 karakter) " maxlength="200">
+            </div>
+
+            <div id="previewBox" class="preview-box">
+              <p class="preview-empty">Preview muncul setelah font di-generate.</p>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
